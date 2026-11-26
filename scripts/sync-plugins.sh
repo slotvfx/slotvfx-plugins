@@ -8,7 +8,8 @@
 #                            the user's computer (its plugin.json and README stay
 #                            its own, and it must never get .mcp.json, scripts/
 #                            or any skill's scripts/ folder)
-# Run after changing the skills, before build-url-marketplace.sh.
+# It also writes the version to VERSION, .claude-plugin/marketplace.json and the
+# README. Run after changing the skills, before build-url-marketplace.sh.
 set -eu
 root=$(CDPATH= cd -- "$(dirname -- "$0")/.." && pwd)
 src="$root/plugins/slotvfx-mac"
@@ -47,4 +48,9 @@ if [ -n "$bad$shebang" ]; then
   printf 'plugins/slotvfx may only hold Markdown, text, JSON, YAML and images, none starting with #!:\n%s\n%s\n' "$bad" "$shebang" >&2
   exit 1
 fi
+# One version everywhere people and AI apps look: VERSION, the Git marketplace,
+# the README line. CHANGELOG.md needs a "## <version>" entry written by hand.
+printf '%s\n' "$version" > "$root/VERSION"
+sed -i.bak "s/\"version\": *\"[^\"]*\"/\"version\": \"$version\"/" "$root/.claude-plugin/marketplace.json" && rm "$root/.claude-plugin/marketplace.json.bak"
+sed -i.bak "s/^\*\*Version [0-9][0-9.]*\*\*/**Version $version**/" "$root/README.md" && rm "$root/README.md.bak"
 echo "Synced the Windows and skills-only plugins (version $version)"

@@ -1,5 +1,7 @@
 # SlotVFX plugin for Claude Code
 
+**Version 0.9.19** · [What changed](CHANGELOG.md) · The current version is always in [`VERSION`](VERSION).
+
 Let Claude build animation and VFX for your 2D game in **[SlotVFX](https://slotvfx.com)**. This plugin connects Claude Code to SlotVFX Desktop through its built-in MCP server and adds 20 expert skills. Claude can then create, animate, test and export win celebrations, transitions, particles, logo reveals and Spine VFX right in the editor, ready for game developers to integrate.
 
 ```
@@ -17,7 +19,7 @@ No Git needed. **On Windows**, install `slotvfx-windows@slotvfx` instead of `slo
 | `plugins/slotvfx-windows` | Full Windows plugin (`slotvfx-windows@slotvfx`) |
 | `plugins/slotvfx` | Skills-only copy for Anthropic's plugin directory |
 
-After changing the skills, run `scripts/sync-plugins.sh`, then `scripts/build-url-marketplace.sh`, and commit `dist/` too.
+To release: change the skills in `plugins/slotvfx-mac`, raise `version` in its `.claude-plugin/plugin.json`, add a `## <version>` entry to `CHANGELOG.md`, run `scripts/sync-plugins.sh` (copies the skills and writes the version everywhere, including `VERSION`), then `scripts/build-url-marketplace.sh` (builds `dist/` and runs `scripts/check-version.sh`), and commit `dist/` too.
 
 **What you get**
 - **The SlotVFX MCP connection:** Claude works on the project open in SlotVFX Desktop (137 editor tools) through the app's local, token-protected AI bridge.
@@ -42,6 +44,14 @@ Website: [slotvfx.com](https://slotvfx.com) · Docs: [slotvfx.com/docs](https://
 Run the two commands above inside Claude Code, then restart Claude Code and ask: "Use SlotVFX to check app state and bridge compatibility. Don't edit anything yet."
 
 From the terminal: `claude plugin marketplace add https://raw.githubusercontent.com/slotvfx/slotvfx-plugins/main/dist/marketplace.json` then `claude plugin install slotvfx@slotvfx`.
+
+## Which version do I have?
+Every SlotVFX skill starts with a line like `SlotVFX skills version: 0.9.19`, and the plugin, its skills and this repository's [`VERSION`](VERSION) file always carry the same number. To check:
+- Ask your AI app: "Which SlotVFX skills version do you have?"
+- In a terminal: `claude plugin list` shows `slotvfx@slotvfx` and its version.
+- In SlotVFX: **Help → Connect AI** shows the installed and latest versions.
+
+The latest version is in [`VERSION`](VERSION), in each plugin's `.claude-plugin/plugin.json`, and in both marketplace files (`.claude-plugin/marketplace.json` and `dist/marketplace.json`).
 
 ## Updating
 `/plugin marketplace update slotvfx`, or turn on auto-update for this marketplace in `/plugin` → Marketplaces.

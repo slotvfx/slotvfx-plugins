@@ -39,3 +39,4 @@ $entries
   ]
 }
 JSON
+"$root/scripts/check-version.sh"
