@@ -23,7 +23,12 @@ for name in slotvfx slotvfx-windows; do
 done
 grep -q "^\*\*Version $want\*\*" "$root/README.md" || fail "README.md version line"
 grep -q "^## $want " "$root/CHANGELOG.md" || fail "CHANGELOG.md has no '## $want' entry"
-stale=$(grep -L "^SlotVFX skills version: $want\." "$root"/plugins/*/skills/create-vfx/SKILL.md || true)
-[ -z "$stale" ] || fail "skills version line in $stale"
+# Every skill that states a version must state this one, and create-vfx must state it.
+for f in $(grep -l "^SlotVFX skills version:" "$root"/plugins/*/skills/*/SKILL.md); do
+  grep -q "^SlotVFX skills version: $want\." "$f" || fail "skills version line in ${f#$root/}"
+done
+for f in "$root"/plugins/*/skills/create-vfx/SKILL.md; do
+  grep -q "^SlotVFX skills version: $want\." "$f" || fail "no skills version line in ${f#$root/}"
+done
 [ "$bad" = 0 ] && echo "Version $want everywhere"
 exit "$bad"

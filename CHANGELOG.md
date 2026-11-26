@@ -38,6 +38,9 @@ To see which version you have, ask your AI app "Which SlotVFX skills version do 
 ## 0.9.7 (2026-11-04)
 - The plugin no longer forwards the environment; the SlotVFX app location is a plugin option.
 
+## 0.9.6 (2026-11-02)
+- Plugin described as animation and VFX for 2D games, not only slots.
+
 ## 0.9.5 (2026-10-28)
 - Spine animation tool details in spine-vfx and motion-craft.
 
