@@ -10,22 +10,22 @@
   "plugins": [
     {
       "name": "slotvfx",
-      "version": "0.9.20",
+      "version": "0.9.21",
       "source": {
         "source": "archive",
-        "url": "https://raw.githubusercontent.com/slotvfx/slotvfx-plugins/main/dist/slotvfx-plugin-0.9.20.zip",
-        "sha256": "e9ccf8b26eb481124e5a05752d5145a966578ac7a241133076160a304b973afc"
+        "url": "https://raw.githubusercontent.com/slotvfx/slotvfx-plugins/main/dist/slotvfx-plugin-0.9.21.zip",
+        "sha256": "2299ee45a06e568e014e4161ca3e2c50a2aad1c5b5301e8d70700eded531d92e"
       },
       "description": "Claude Code plugin for SlotVFX: 20 skills plus the SlotVFX Desktop MCP connection, so Claude can create, animate, test and export animation and VFX for 2D games (win moments, transitions, particles, Spine) right in the editor. Needs SlotVFX Desktop and Node.js (any version).",
       "category": "design"
     },
     {
       "name": "slotvfx-windows",
-      "version": "0.9.20",
+      "version": "0.9.21",
       "source": {
         "source": "archive",
-        "url": "https://raw.githubusercontent.com/slotvfx/slotvfx-plugins/main/dist/slotvfx-windows-plugin-0.9.20.zip",
-        "sha256": "f393dfdcf5830d51789ebb4dd6127faf66935acee98de8d9af0ab25a9dbc0b8d"
+        "url": "https://raw.githubusercontent.com/slotvfx/slotvfx-plugins/main/dist/slotvfx-windows-plugin-0.9.21.zip",
+        "sha256": "3376d6eeddbbb8f5aafc54bc0955393ba4c99b1b5dbc64dd2e177c155ae5c655"
       },
       "description": "Windows version of the SlotVFX plugin for Claude Code: 20 skills plus the SlotVFX Desktop MCP connection, using the Node.js built into SlotVFX.",
       "category": "design"

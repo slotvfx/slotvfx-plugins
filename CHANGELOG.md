@@ -4,6 +4,9 @@ The SlotVFX plugin version. The macOS plugin (`slotvfx@slotvfx`), the Windows pl
 
 To see which version you have, ask your AI app "Which SlotVFX skills version do you have?" (each skill says `SlotVFX skills version: x.y.z`), run `claude plugin list` in a terminal, or open **Help → Connect AI** in SlotVFX.
 
+## 0.9.21 (2026-12-03)
+- Slashes: an approved lava slash recipe (burning flame arc over dark red smoke, hit flare with flame spikes, embers at the tip and along the swing) as a second weapon-swing style, built on the base, highlight, support and impact anatomy.
+
 ## 0.9.20 (2026-12-03)
 - Slashes: an approved weapon-slash recipe (painted comet ring shader, hit flash, tip glint, contact sparks, fade in place) is now the starting point for a character's weapon swing instead of particle ribbons.
 
